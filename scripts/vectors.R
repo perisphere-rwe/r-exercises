@@ -1,12 +1,9 @@
-# An overview of the fundamental data structures in base R.
+# An overview of vectors: one of the fundamental data structures in base R.
 
 # HELP: to view the documentation for a function or dataset, type ? followed by
-# its name in the Console or use help("function_name"). For example: ?vector and
-# help("vector")
-
-# Functions introduced: c, vector, as.integer, typeof, length, str, head, tail,
-# names, matrix, dim, rownames, colnames, dimnames, list, data.frame, `[`,
-# as.integer, as.numeric, as.logical
+# its name in the Console (without parentheses) or use help("function_name").
+# For example: ?vector and help("vector") will display the documentation for the
+# vector() function.
 
 
 # Vectors ======================================================================
@@ -16,12 +13,17 @@
 # (double-precision floating-point numbers), "integer", and logical (either TRUE
 # or FALSE). See ?vector for details.
 
+# Note: unlike most programming languages, there are no scalars in R. A single
+# number, string, etc. will be a length 1 vector.
+
 ## Creating vectors ----
 vec_char <- c("a", "b", "c", "d") # character vector
 
 vec_dbl <- c(-10.6, 4.8, 23) # double vector
 
-vec_int <- 100L # integer vector (the "L" stands for "long integer")
+# A length 1 integer vector (the "L" stands for "long integer"). Note that
+# without the "L", the 100 will be a double.
+vec_int <- 100L
 # vec_int <- as.integer(100) # alternative to the line above
 
 vec_lgl <- c(TRUE, FALSE, TRUE, TRUE, FALSE) # logical vector
@@ -30,8 +32,18 @@ vec_lgl <- c(TRUE, FALSE, TRUE, TRUE, FALSE) # logical vector
 # NOTE: c() is a function that "combines" or "concatenates" two or more vectors
 # or lists into one. See ?c for details.
 
+# The vector() function can also be used to create vectors of any type and
+# length. This can be useful in some situations, but it is rare. Other functions
+# like character(), double(), integer(), and logical() can do the same thing,
+# though they are similarly rare.
+vector(mode = "character", length = 3L) # all "" (empty strings)
+vector(mode = "double", length = 3L)    # all 0 (doubles)
+vector(mode = "integer", length = 3L)   # all 0 (integers)
+vector(mode = "logical", length = 3L)   # all FALSE
+
 # Printing vectors to the console
-vec_char
+print(vec_char)
+vec_char # this is the same as print(vec_char)
 vec_dbl
 vec_int
 vec_lgl
@@ -48,19 +60,19 @@ length(vec_char) # 4 elements
 
 length(vec_int) # 1 element
 
-length(
-  vector(mode = "logical", length = 0) # empty logical vector (length 0)
-)
+# Create an empty logical vector and check its length
+length(vector(mode = "logical", length = 0)) # 0 elements (length 0 vector)
 
 # Attributes: arbitrary metadata associated with the vector. Names (covered
-# below) is one example.
+# below) is one example. By default, vectors do not have attributes.
 attributes(vec_dbl) # NULL (no attributes)
 
 
 ## Accessing vector elements ----
 
 # One or more elements of a vector can be accessed with the [ operator, which
-# accepts a vector of indices (see ?`[`).
+# accepts a vector of indices (see ?`[`). In general, the [ operator should be
+# preferred to access vector elements, since it is clearer to other programmers.
 
 vec_char[1] # get the first element of the character vector
 vec_lgl[c(2, 4)] # get the second and fourth element of the logical vector
@@ -139,6 +151,47 @@ as.numeric("1") # 1 (double)
 as.numeric(vec_char) # coercion may fail and return NA's
 
 
+## Factors ----
+
+# Factor vectors are a way to store categorical data, and they are very common.
+# In R, factors are stored as integers from 1 to the number of unique
+# categories. Each number is associated with a "level", which is a character
+# string. In addition to the "levels" attribute, factor vectors have their
+# "class" attribute set to "factor". See ?factor for additional details.
+
+# Create a factor
+vec_fct <- factor(x = c("a", "b", "b", "a"))
+vec_fct # appears to show a character vector with levels below it
+
+str(vec_fct) # more descriptive than printing; shows elements as integers
+
+typeof(vec_fct) # integer
+
+as.integer(vec_fct) # extracts underlying integer representation
+
+as.character(vec_fct) # convert factor to character vector
+
+attributes(vec_fct) # levels and class attributes
+
+# Access levels
+levels(vec_fct) # character vector of unique categories (order matters)
+
+# Modify labels
+vec_fct2 <- factor(
+  x = vec_fct,
+  levels = c("a", "b"),
+  labels = c("level 1", "level 2")
+)
+
+vec_fct2
+
+# The function as.factor() will coerce a vector to a factor. The levels will be
+# the unique categories sorted in alphabetic order. To control the order of the
+# levels, use factor() instead with the optional levels parameter.
+as.factor(vec_char)
+as.factor(vec_dbl)
+
+
 ## Vector exercises ----
 
 # 1) For vectors, what is the difference between [] and [[]]?
@@ -150,11 +203,12 @@ as.numeric(vec_char) # coercion may fail and return NA's
 
 # 3) What happens when two vectors of different types are combined? Try
 # combining vec_dbl and vec_lgl. Also combine vec_int and vec_lgl. Hint: use the
-# typeof() function, and read the documentation for c().
+# typeof() function, and read the Details section of the documentation for c().
 
 # 4) Vector vec_dbl has 3 elements with indices 1, 2, and 3. What happens if you
 # try to access an element at index 4 or 5 (beyond the length of the vector)?
-# Why might this be a problem?
+vec_dbl[4]
+vec_dbl[[4]]
 
 # 5) What are the 3 properties of vectors?
 
