@@ -32,12 +32,8 @@ dim(1:10) # NULL for vectors
 
 dim(mat1) # get the dimensions of the matrix
 
-temp <- as.vector(mat1) # convert from matrix to vector
-
 dim(mat1) <- NULL # convert from matrix to vector
 mat1
-
-temp <- as.matrix(mat1)
 
 dim(mat1) <- c(4, 3) # convert vector back to matrix (4 rows, 3 columns)
 mat1
